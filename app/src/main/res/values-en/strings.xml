@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">MyGes</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_agenda">Agenda</string>
+    <string name="tab_grades">Grades</string>
+    <string name="tab_courses">Courses</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Common actions -->
+    <string name="action_retry">Retry</string>
+    <string name="action_load">Load</string>
+    <string name="action_logout">Logout</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_network_generic">Network error, please try again</string>
+    <string name="error_network_unavailable">No internet connection</string>
+    <string name="error_timeout">The server is taking too long to respond</string>
+    <string name="error_server">The server is temporarily unavailable</string>
+    <string name="error_auth_invalid_credentials">Incorrect username or password</string>
+    <string name="error_session_expired">Session expired, please log in again</string>
+
+    <!-- Login -->
+    <string name="login_username_label">Username</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_subtitle">Your student portal</string>
+    <string name="login_disclaimer">Your credentials are never stored, only an access token is securely kept on this device.</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hello %1$s</string>
+    <string name="home_featured_title">Featured</string>
+    <string name="home_no_banners">No banners to display</string>
+    <string name="home_news_title">News</string>
+    <string name="home_no_news">No news</string>
+
+    <!-- Agenda -->
+    <string name="agenda_room_format">Room %1$s</string>
+    <string name="agenda_empty">No events</string>
+    <string name="agenda_no_events_day">No events on this day</string>
+    <string name="agenda_prev_month">Previous month</string>
+    <string name="agenda_next_month">Next month</string>
+    <string name="agenda_time_format">%1$s – %2$s</string>
+
+    <!-- Grades -->
+    <string name="grades_year_label">Year</string>
+    <string name="grades_empty">No grades</string>
+    <string name="grades_header_matiere">Subject</string>
+    <string name="grades_header_intervenant">Instructor</string>
+    <string name="grades_header_coef">Coef.</string>
+    <string name="grades_header_ects">ECTS</string>
+    <string name="grades_header_cc1">CC1</string>
+    <string name="grades_header_cc2">CC2</string>
+    <string name="grades_header_exam">Exam</string>
+    <string name="grades_header_average">Average</string>
+    <string name="grades_header_letter">Letter grade</string>
+    <string name="grades_header_trimester">Trimester</string>
+    <string name="grades_absences_lates_format">Absences: %1$d • Lates: %2$d</string>
+    <string name="grades_value_empty">—</string>
+
+    <!-- Courses -->
+    <string name="courses_year_label">Year</string>
+    <string name="courses_empty">No courses</string>
+    <string name="courses_teacher">Instructor</string>
+    <string name="courses_trimester">Trimester</string>
+    <string name="courses_coef">Coef.</string>
+    <string name="courses_ects">ECTS</string>
+    <string name="courses_students">Students</string>
+    <string name="courses_group">Group</string>
+    <string name="courses_has_documents">Documents</string>
+    <string name="courses_has_grades">Grades</string>
+    <string name="courses_value_empty">—</string>
+    <string name="courses_yes">Yes</string>
+    <string name="courses_no">No</string>
+
+    <!-- Classes -->
+    <string name="classes_empty">No classes</string>
+    <string name="classes_year_format">Year %1$s</string>
+
+    <!-- Class students -->
+    <string name="class_students_empty">No students</string>
+
+    <!-- Profile -->
+    <string name="profile_photo_content_desc">Profile photo</string>
+    <string name="profile_identity">Identity</string>
+    <string name="profile_contact">Contact</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_emergency">Emergency contact</string>
+    <string name="profile_civility">Civility</string>
+    <string name="profile_student_id">Student ID</string>
+    <string name="profile_ine">INE</string>
+    <string name="profile_birthday">Date of birth</string>
+    <string name="profile_birthplace">Place of birth</string>
+    <string name="profile_nationality">Nationality</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_personal_mail">Personal email</string>
+    <string name="profile_mobile">Mobile</string>
+    <string name="profile_telephone">Telephone</string>
+    <string name="profile_city_zip">City · Zip code</string>
+    <string name="profile_country">Country</string>
+
+    <!-- Logout -->
+    <string name="logout_confirm_message">Are you sure you want to log out?</string>
+    <string name="logout_cancel">Cancel</string>
+
+    <!-- Student -->
+    <string name="student_photo_content_desc">Student photo</string>
+</resources>
+
