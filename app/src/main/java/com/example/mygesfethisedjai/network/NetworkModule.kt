@@ -16,7 +16,6 @@ import timber.log.Timber
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
 
-private const val AUTH_BASE_URL = "https://authentication.kordis.fr/"
 private const val API_BASE_URL = "https://api.kordis.fr/"
 
 object NetworkModule {
@@ -37,6 +36,7 @@ object NetworkModule {
     ): OkHttpClient {
         val builder = OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(tokenStore))
+            .addInterceptor(UnauthorizedInterceptor(tokenStore))
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
