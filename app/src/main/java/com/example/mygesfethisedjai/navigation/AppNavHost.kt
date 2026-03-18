@@ -5,8 +5,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -75,16 +73,14 @@ fun AppNavHost(
         }
 
         composable(NavRoutes.MAIN) {
-            LaunchedEffect(Unit) {
-                app.authRepository.authState
-                    .distinctUntilChanged()
-                    .collect { state ->
-                        if (state == AuthState.Unauthenticated) {
-                            navController.navigate(NavRoutes.LOGIN) {
-                                popUpTo(NavRoutes.MAIN) { inclusive = true }
-                            }
-                        }
+            val authState by app.authRepository.authState.collectAsState(initial = AuthState.Loading)
+
+            LaunchedEffect(authState) {
+                if (authState == AuthState.Unauthenticated) {
+                    navController.navigate(NavRoutes.LOGIN) {
+                        popUpTo(NavRoutes.MAIN) { inclusive = true }
                     }
+                }
             }
             MainScaffold(app = app)
         }
