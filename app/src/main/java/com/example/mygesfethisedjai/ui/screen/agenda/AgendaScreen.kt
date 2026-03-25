@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +49,6 @@ import com.example.mygesfethisedjai.domain.model.AgendaItem
 import com.example.mygesfethisedjai.ui.component.ErrorView
 import com.example.mygesfethisedjai.ui.component.LoadingView
 import com.example.mygesfethisedjai.ui.model.UiState
-import com.example.mygesfethisedjai.ui.theme.PrimaryBlueDark
 import com.example.mygesfethisedjai.utils.date.AgendaRange
 import java.time.DayOfWeek
 import java.time.Instant
