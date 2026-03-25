@@ -26,10 +26,6 @@ import com.example.mygesfethisedjai.core.MyGesApp
 import com.example.mygesfethisedjai.navigation.NavRoutes
 import com.example.mygesfethisedjai.ui.screen.agenda.AgendaScreen
 import com.example.mygesfethisedjai.ui.screen.agenda.AgendaViewModel
-import com.example.mygesfethisedjai.ui.screen.classes.ClassStudentsScreen
-import com.example.mygesfethisedjai.ui.screen.classes.ClassStudentsViewModel
-import com.example.mygesfethisedjai.ui.screen.classes.ClassesScreen
-import com.example.mygesfethisedjai.ui.screen.classes.ClassesViewModel
 import com.example.mygesfethisedjai.ui.screen.courses.CoursesScreen
 import com.example.mygesfethisedjai.ui.screen.courses.CoursesViewModel
 import com.example.mygesfethisedjai.ui.screen.grades.GradesScreen
@@ -38,8 +34,6 @@ import com.example.mygesfethisedjai.ui.screen.home.HomeScreen
 import com.example.mygesfethisedjai.ui.screen.home.HomeViewModel
 import com.example.mygesfethisedjai.ui.screen.profile.ProfileScreen
 import com.example.mygesfethisedjai.ui.screen.profile.ProfileViewModel
-import com.example.mygesfethisedjai.ui.screen.student.StudentDetailsScreen
-import com.example.mygesfethisedjai.ui.screen.student.StudentDetailsViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
 
@@ -202,42 +196,6 @@ fun MainScaffold(
                     onLogout = { vm.onLogout() },
                     onRefresh = { vm.load() }
                 )
-            }
-
-            composable(NavRoutes.CLASSES) {
-                val vm: ClassesViewModel = viewModel(
-                    factory = ClassesViewModel.Factory(app.myGesRepository)
-                )
-                val state by vm.uiState.collectAsState()
-                ClassesScreen(
-                    uiState = state,
-                    onClassClick = { classItem ->
-                        navController.navigate("${NavRoutes.CLASS_STUDENTS}/${classItem.puid}")
-                    }
-                )
-            }
-
-            composable("${NavRoutes.CLASS_STUDENTS}/{${NavRoutes.ARG_CLASS_ID}}") { backStack ->
-                val classId = backStack.arguments?.getString(NavRoutes.ARG_CLASS_ID).orEmpty()
-                val vm: ClassStudentsViewModel = viewModel(
-                    factory = ClassStudentsViewModel.Factory(app.myGesRepository, classId)
-                )
-                val state by vm.uiState.collectAsState()
-                ClassStudentsScreen(
-                    uiState = state,
-                    onStudentClick = { student ->
-                        navController.navigate("${NavRoutes.STUDENT_DETAILS}/${student.id}")
-                    }
-                )
-            }
-
-            composable("${NavRoutes.STUDENT_DETAILS}/{${NavRoutes.ARG_STUDENT_ID}}") { backStack ->
-                val studentId = backStack.arguments?.getString(NavRoutes.ARG_STUDENT_ID).orEmpty()
-                val vm: StudentDetailsViewModel = viewModel(
-                    factory = StudentDetailsViewModel.Factory(app.myGesRepository, studentId)
-                )
-                val state by vm.uiState.collectAsState()
-                StudentDetailsScreen(uiState = state)
             }
         }
     }

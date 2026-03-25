@@ -9,7 +9,6 @@ import com.example.mygesfethisedjai.utils.AppResult
 import com.example.mygesfethisedjai.utils.UiText
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
-import retrofit2.Response
 import timber.log.Timber
 import java.io.IOException
 
@@ -45,36 +44,6 @@ class MyGesRepositoryImpl(
             if (!response.isSuccessful) throw HttpException(response)
             val body = response.body()
             (body?.result ?: emptyList()).map { it.toDomain() }
-        }
-    }
-
-    override suspend fun getAbsences(year: String): AppResult<List<AbsenceItem>> {
-        return executeRequest {
-            apiService.getAbsences(year).result.map { it.toDomain() }
-        }
-    }
-
-    override suspend fun getTeachers(year: String): AppResult<List<String>> {
-        return executeRequest {
-            apiService.getTeachers(year).result
-        }
-    }
-
-    override suspend fun getClasses(year: String): AppResult<List<ClassItem>> {
-        return executeRequest {
-            apiService.getClasses(year).result.map { it.toDomain() }
-        }
-    }
-
-    override suspend fun getClassStudents(classId: String): AppResult<List<StudentSummary>> {
-        return executeRequest {
-            apiService.getClassStudents(classId).result.map { it.toDomain() }
-        }
-    }
-
-    override suspend fun getStudent(studentId: String): AppResult<StudentDetails> {
-        return executeRequest {
-            apiService.getStudent(studentId).result.toDomain()
         }
     }
 

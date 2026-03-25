@@ -10,12 +10,5 @@ object NavRoutes {
     const val GRADES = "grades"
     const val COURSES = "courses"
     const val PROFILE = "profile"
-
-    const val CLASSES = "classes"
-    const val CLASS_STUDENTS = "class_students"
-    const val STUDENT_DETAILS = "student_details"
-
-    const val ARG_CLASS_ID = "classId"
-    const val ARG_STUDENT_ID = "studentId"
 }
 

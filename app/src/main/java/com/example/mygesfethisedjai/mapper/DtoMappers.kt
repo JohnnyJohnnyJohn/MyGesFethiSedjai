@@ -128,15 +128,6 @@ fun GradeItemDto.toDomain(): GradeItem {
     )
 }
 
-fun AbsenceItemDto.toDomain(): AbsenceItem {
-    return AbsenceItem(
-        id = id.orEmpty(),
-        courseName = courseName,
-        date = date,
-        justified = justified
-    )
-}
-
 fun CourseItemDto.toDomain(): CourseItem {
     return CourseItem(
         id = rcId?.toString().orEmpty(),
@@ -151,36 +142,6 @@ fun CourseItemDto.toDomain(): CourseItem {
         nbStudents = nb_students ?: 0,
         studentGroupName = student_group_name,
         rcId = rcId
-    )
-}
-
-fun ClassItemDto.toDomain(): ClassItem {
-    return ClassItem(
-        puid = puid.orEmpty(),
-        name = name,
-        year = year
-    )
-}
-
-fun StudentSummaryDto.toDomain(): StudentSummary {
-    val photoUrl = extractPhotoUrl(links, embeddedLinks)
-    return StudentSummary(
-        id = id.orEmpty(),
-        firstName = firstName.orEmpty(),
-        lastName = lastName.orEmpty(),
-        email = email.orEmpty(),
-        photoUrl = photoUrl
-    )
-}
-
-fun StudentDetailsDto.toDomain(): StudentDetails {
-    val photoUrl = extractPhotoUrl(links, embeddedLinks)
-    return StudentDetails(
-        id = id.orEmpty(),
-        firstName = firstName.orEmpty(),
-        lastName = lastName.orEmpty(),
-        email = email.orEmpty(),
-        photoUrl = photoUrl
     )
 }
 

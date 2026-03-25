@@ -29,14 +29,6 @@ data class GradeItemDto(
 )
 
 @JsonClass(generateAdapter = true)
-data class AbsenceItemDto(
-    val id: String?,
-    val courseName: String?,
-    val date: String?,
-    val justified: Boolean?
-)
-
-@JsonClass(generateAdapter = true)
 data class CourseItemDto(
     val name: String?,
     val teacher: String?,
@@ -55,12 +47,5 @@ data class CourseItemDto(
     val teacher_id: Long?,
     val trimester_id: Long?,
     val links: List<LinkDto>?
-)
-
-@JsonClass(generateAdapter = true)
-data class ClassItemDto(
-    val puid: String?,
-    val name: String?,
-    val year: String?
 )
 

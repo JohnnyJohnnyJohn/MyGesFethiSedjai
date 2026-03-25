@@ -28,31 +28,6 @@ interface KordisApiService {
         @Path("year") year: String
     ): Response<ApiEnvelopeDto<List<GradeItemDto>>>
 
-    @GET("/me/{year}/absences")
-    suspend fun getAbsences(
-        @Path("year") year: String
-    ): ApiEnvelopeDto<List<AbsenceItemDto>>
-
-    @GET("/me/{year}/teachers")
-    suspend fun getTeachers(
-        @Path("year") year: String
-    ): ApiEnvelopeDto<List<String>>
-
-    @GET("/me/{year}/classes")
-    suspend fun getClasses(
-        @Path("year") year: String
-    ): ApiEnvelopeDto<List<ClassItemDto>>
-
-    @GET("/me/classes/{classId}/students")
-    suspend fun getClassStudents(
-        @Path("classId") classId: String
-    ): ApiEnvelopeDto<List<StudentSummaryDto>>
-
-    @GET("/me/students/{studentId}")
-    suspend fun getStudent(
-        @Path("studentId") studentId: String
-    ): ApiEnvelopeDto<StudentDetailsDto>
-
     @GET("/me/{year}/courses")
     suspend fun getCourses(
         @Path("year") year: String

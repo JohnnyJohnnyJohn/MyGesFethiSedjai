@@ -17,13 +17,6 @@ data class GradeItem(
     val ccaverage: Double?
 )
 
-data class AbsenceItem(
-    val id: String,
-    val courseName: String?,
-    val date: String?,
-    val justified: Boolean?
-)
-
 data class CourseItem(
     val id: String,
     val name: String?,
@@ -37,11 +30,5 @@ data class CourseItem(
     val nbStudents: Int,
     val studentGroupName: String?,
     val rcId: Long?
-)
-
-data class ClassItem(
-    val puid: String,
-    val name: String?,
-    val year: String?
 )
 
